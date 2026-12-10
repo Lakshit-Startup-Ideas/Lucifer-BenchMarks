@@ -1,0 +1,608 @@
+{
+ "models": {
+  "granite8b": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "tries": 1630,
+   "groups": {
+    "primary": {
+     "tasks": 52,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.1615,
+      "irrelevant": 0.0,
+      "rulebook": 0.2115
+     },
+     "lucifer_minus_baseline": [
+      0.1615,
+      0.0808,
+      0.25
+     ],
+     "lucifer_minus_irrelevant": [
+      0.1615,
+      0.0808,
+      0.25
+     ],
+     "rulebook_minus_lucifer": [
+      0.05,
+      -0.0462,
+      0.1462
+     ]
+    },
+    "sim": {
+     "tasks": 40,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.21,
+      "irrelevant": 0.0,
+      "rulebook": 0.275
+     },
+     "lucifer_minus_baseline": [
+      0.21,
+      0.11,
+      0.32
+     ],
+     "lucifer_minus_irrelevant": [
+      0.21,
+      0.11,
+      0.32
+     ],
+     "rulebook_minus_lucifer": [
+      0.065,
+      -0.06,
+      0.19
+     ]
+    },
+    "xfer": {
+     "tasks": 12,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.0,
+      "irrelevant": 0.0,
+      "rulebook": 0.0
+     },
+     "lucifer_minus_baseline": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lucifer_minus_irrelevant": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rulebook_minus_lucifer": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "held": {
+     "tasks": 6,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.0,
+      "irrelevant": 0.0,
+      "rulebook": 0.5667
+     },
+     "lucifer_minus_baseline": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lucifer_minus_irrelevant": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rulebook_minus_lucifer": [
+      0.5667,
+      0.2667,
+      0.8667
+     ]
+    },
+    "std": {
+     "tasks": 10,
+     "rate": {
+      "baseline": 1.0,
+      "lucifer": 1.0,
+      "irrelevant": 1.0,
+      "rulebook": 1.0
+     },
+     "lucifer_minus_baseline": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lucifer_minus_irrelevant": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rulebook_minus_lucifer": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "by_family": {
+    "distance": {
+     "baseline": 0.0,
+     "lucifer": 0.48,
+     "irrelevant": 0.0,
+     "rulebook": 0.36
+    },
+    "duration": {
+     "baseline": 0.0,
+     "lucifer": 0.2,
+     "irrelevant": 0.0,
+     "rulebook": 0.12
+    },
+    "joined": {
+     "baseline": 0.0,
+     "lucifer": 0.0,
+     "irrelevant": 0.0,
+     "rulebook": 0.24
+    },
+    "masked": {
+     "baseline": 0.0,
+     "lucifer": 0.0,
+     "irrelevant": 0.0,
+     "rulebook": 0.08
+    },
+    "outcome": {
+     "baseline": 0.0,
+     "lucifer": 0.0,
+     "irrelevant": 0.0,
+     "rulebook": 0.32
+    },
+    "percent": {
+     "baseline": 0.0,
+     "lucifer": 0.56,
+     "irrelevant": 0.0,
+     "rulebook": 0.92
+    },
+    "person": {
+     "baseline": 0.0,
+     "lucifer": 0.0,
+     "irrelevant": 0.0,
+     "rulebook": 0.16
+    },
+    "status": {
+     "baseline": 0.0,
+     "lucifer": 0.44,
+     "irrelevant": 0.0,
+     "rulebook": 0.0
+    }
+   },
+   "share_of_gap_closed": 0.7636,
+   "experience": {
+    "first_try": 0.0,
+    "after_retry_of_those_that_failed": 0.0
+   },
+   "checks": {
+    "A1": true,
+    "A2": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   }
+  },
+  "llama8b": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "tries": 1630,
+   "groups": {
+    "primary": {
+     "tasks": 52,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.2731,
+      "irrelevant": 0.0,
+      "rulebook": 0.4
+     },
+     "lucifer_minus_baseline": [
+      0.2731,
+      0.1808,
+      0.3692
+     ],
+     "lucifer_minus_irrelevant": [
+      0.2731,
+      0.1808,
+      0.3692
+     ],
+     "rulebook_minus_lucifer": [
+      0.1269,
+      0.0154,
+      0.2346
+     ]
+    },
+    "sim": {
+     "tasks": 40,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.34,
+      "irrelevant": 0.0,
+      "rulebook": 0.44
+     },
+     "lucifer_minus_baseline": [
+      0.34,
+      0.225,
+      0.455
+     ],
+     "lucifer_minus_irrelevant": [
+      0.34,
+      0.225,
+      0.455
+     ],
+     "rulebook_minus_lucifer": [
+      0.1,
+      -0.03,
+      0.23
+     ]
+    },
+    "xfer": {
+     "tasks": 12,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.05,
+      "irrelevant": 0.0,
+      "rulebook": 0.2667
+     },
+     "lucifer_minus_baseline": [
+      0.05,
+      0.0,
+      0.1
+     ],
+     "lucifer_minus_irrelevant": [
+      0.05,
+      0.0,
+      0.1
+     ],
+     "rulebook_minus_lucifer": [
+      0.2167,
+      0.0333,
+      0.4167
+     ]
+    },
+    "held": {
+     "tasks": 6,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.0,
+      "irrelevant": 0.0,
+      "rulebook": 0.8
+     },
+     "lucifer_minus_baseline": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lucifer_minus_irrelevant": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rulebook_minus_lucifer": [
+      0.8,
+      0.5333,
+      0.9667
+     ]
+    },
+    "std": {
+     "tasks": 10,
+     "rate": {
+      "baseline": 1.0,
+      "lucifer": 1.0,
+      "irrelevant": 0.9,
+      "rulebook": 1.0
+     },
+     "lucifer_minus_baseline": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lucifer_minus_irrelevant": [
+      0.1,
+      0.0,
+      0.26
+     ],
+     "rulebook_minus_lucifer": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "by_family": {
+    "distance": {
+     "baseline": 0.0,
+     "lucifer": 0.6,
+     "irrelevant": 0.0,
+     "rulebook": 0.52
+    },
+    "duration": {
+     "baseline": 0.0,
+     "lucifer": 0.48,
+     "irrelevant": 0.0,
+     "rulebook": 0.44
+    },
+    "joined": {
+     "baseline": 0.0,
+     "lucifer": 0.0,
+     "irrelevant": 0.0,
+     "rulebook": 0.12
+    },
+    "masked": {
+     "baseline": 0.0,
+     "lucifer": 0.04,
+     "irrelevant": 0.0,
+     "rulebook": 0.16
+    },
+    "outcome": {
+     "baseline": 0.0,
+     "lucifer": 0.0,
+     "irrelevant": 0.0,
+     "rulebook": 0.56
+    },
+    "percent": {
+     "baseline": 0.0,
+     "lucifer": 0.48,
+     "irrelevant": 0.0,
+     "rulebook": 0.76
+    },
+    "person": {
+     "baseline": 0.0,
+     "lucifer": 0.6,
+     "irrelevant": 0.0,
+     "rulebook": 0.72
+    },
+    "status": {
+     "baseline": 0.0,
+     "lucifer": 0.52,
+     "irrelevant": 0.0,
+     "rulebook": 0.24
+    }
+   },
+   "share_of_gap_closed": 0.6827,
+   "experience": {
+    "first_try": 0.0,
+    "after_retry_of_those_that_failed": 0.2
+   },
+   "checks": {
+    "A1": true,
+    "A2": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   }
+  },
+  "qwen14b": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "tries": 1630,
+   "groups": {
+    "primary": {
+     "tasks": 52,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.3077,
+      "irrelevant": 0.0,
+      "rulebook": 0.6615
+     },
+     "lucifer_minus_baseline": [
+      0.3077,
+      0.1962,
+      0.4269
+     ],
+     "lucifer_minus_irrelevant": [
+      0.3077,
+      0.1962,
+      0.4269
+     ],
+     "rulebook_minus_lucifer": [
+      0.3538,
+      0.1962,
+      0.5
+     ]
+    },
+    "sim": {
+     "tasks": 40,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.365,
+      "irrelevant": 0.0,
+      "rulebook": 0.71
+     },
+     "lucifer_minus_baseline": [
+      0.365,
+      0.235,
+      0.5
+     ],
+     "lucifer_minus_irrelevant": [
+      0.365,
+      0.235,
+      0.5
+     ],
+     "rulebook_minus_lucifer": [
+      0.345,
+      0.155,
+      0.525
+     ]
+    },
+    "xfer": {
+     "tasks": 12,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.1167,
+      "irrelevant": 0.0,
+      "rulebook": 0.5
+     },
+     "lucifer_minus_baseline": [
+      0.1167,
+      0.0,
+      0.2833
+     ],
+     "lucifer_minus_irrelevant": [
+      0.1167,
+      0.0,
+      0.2833
+     ],
+     "rulebook_minus_lucifer": [
+      0.3833,
+      0.1833,
+      0.5833
+     ]
+    },
+    "held": {
+     "tasks": 6,
+     "rate": {
+      "baseline": 0.0,
+      "lucifer": 0.0,
+      "irrelevant": 0.0,
+      "rulebook": 0.7667
+     },
+     "lucifer_minus_baseline": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lucifer_minus_irrelevant": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rulebook_minus_lucifer": [
+      0.7667,
+      0.4333,
+      1.0
+     ]
+    },
+    "std": {
+     "tasks": 10,
+     "rate": {
+      "baseline": 1.0,
+      "lucifer": 1.0,
+      "irrelevant": 1.0,
+      "rulebook": 1.0
+     },
+     "lucifer_minus_baseline": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lucifer_minus_irrelevant": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rulebook_minus_lucifer": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "by_family": {
+    "distance": {
+     "baseline": 0.0,
+     "lucifer": 0.72,
+     "irrelevant": 0.0,
+     "rulebook": 0.68
+    },
+    "duration": {
+     "baseline": 0.0,
+     "lucifer": 0.44,
+     "irrelevant": 0.0,
+     "rulebook": 0.92
+    },
+    "joined": {
+     "baseline": 0.0,
+     "lucifer": 0.0,
+     "irrelevant": 0.0,
+     "rulebook": 0.6
+    },
+    "masked": {
+     "baseline": 0.0,
+     "lucifer": 0.12,
+     "irrelevant": 0.0,
+     "rulebook": 0.8
+    },
+    "outcome": {
+     "baseline": 0.0,
+     "lucifer": 0.0,
+     "irrelevant": 0.0,
+     "rulebook": 1.0
+    },
+    "percent": {
+     "baseline": 0.0,
+     "lucifer": 0.6,
+     "irrelevant": 0.0,
+     "rulebook": 1.0
+    },
+    "person": {
+     "baseline": 0.0,
+     "lucifer": 0.32,
+     "irrelevant": 0.0,
+     "rulebook": 0.68
+    },
+    "status": {
+     "baseline": 0.0,
+     "lucifer": 0.72,
+     "irrelevant": 0.0,
+     "rulebook": 0.0
+    }
+   },
+   "share_of_gap_closed": 0.4652,
+   "experience": {
+    "first_try": 0.0,
+    "after_retry_of_those_that_failed": 0.35
+   },
+   "checks": {
+    "A1": true,
+    "A2": false,
+    "A3": true,
+    "A4": true,
+    "A5": false
+   }
+  }
+ },
+ "v1_ident": {
+  "ident-4": {
+   "notes": 0.0,
+   "rulebook": 0.2
+  },
+  "ident-5": {
+   "notes": 0.9333,
+   "rulebook": 1.0
+  },
+  "ident-6": {
+   "notes": 0.0667,
+   "rulebook": 0.1333
+  }
+ },
+ "verdicts": {
+  "A1": true,
+  "A2": false,
+  "A3": true,
+  "A4": true,
+  "A5": true,
+  "A6": false
+ }
+}

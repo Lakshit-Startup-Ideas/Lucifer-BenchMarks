@@ -88,6 +88,11 @@ jobs:
       - run: |
           pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q transformers==4.51.3 peft==0.15.2 accelerate==1.6.0 numpy==2.2.6
+      - name: Extra swap, so a memory spike slows the job down instead of killing the runner
+        run: |
+          sudo fallocate -l 12G /mnt/lucv12.swap || sudo fallocate -l 8G /lucv12.swap
+          for f in /mnt/lucv12.swap /lucv12.swap; do if [ -f "$f" ]; then sudo chmod 600 "$f" && sudo mkswap "$f" && sudo swapon "$f"; fi; done
+          free -h && df -h / /mnt
       - name: Run
         env:
           MODEL: ${{ matrix.job.model }}

@@ -46,6 +46,7 @@ def main() -> None:
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--only", choices=["notes", "train"], help="run only the untrained arms (base, notes) or only the trained ones; same numbers, shorter job")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(4)
@@ -98,10 +99,12 @@ def main() -> None:
         print(f"{arm}: {ok}/{len(tasks)}  {time.monotonic() - t0:.0f}s", flush=True)
 
     plain = lambda t: t.prompt
-    if a.seed == 0:
+    if a.seed == 0 and a.only != "train":
         evaluate(model, "base", plain, evals)
         evaluate(model, "notes", note_prompt, evals)
 
+    if a.only == "notes":
+        return
     taught = [(t.prompt, f"```python\n{t.reference}\n```") for t in exp]
     anchors = anchor_tasks()[: 4 if a.smoke else None]
     anchor_pairs = list(zip([t.prompt for t in anchors], generate(model, [t.prompt for t in anchors])))

@@ -30,3 +30,5 @@ As in Experiment A: pass rate per task averaged over seeds, 95% paired bootstrap
 Very small models, one model family, 24 examples, one fixed recipe. A loss for training here does not mean training loses with more data, a bigger model or a tuned recipe.
 
 ## Amendments
+
+- **11 Dec 2026, about 02:50 IST. Two jobs run again.** GitHub lost its connection to the runners for the 1.5B model, seeds 0 and 1 (the runner's own message blames lost contact, often memory). Their results were lost before anyone saw them. The same jobs are run again with extra swap space. Seed 0 is split in two (untrained arms; trained arms) to make it shorter. Nothing that affects a number changes: same model, data, recipe, seeds and scoring.

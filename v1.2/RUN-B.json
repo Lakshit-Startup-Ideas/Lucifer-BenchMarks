@@ -1,63 +1,21 @@
 {
  "jobs": [
   {
-   "name": "qwen05b",
-   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+   "name": "qwen15b-notes",
+   "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
    "seed": 0,
-   "extra": ""
-  },
-  {
-   "name": "qwen05b",
-   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
-   "seed": 1,
-   "extra": ""
-  },
-  {
-   "name": "qwen05b",
-   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
-   "seed": 2,
-   "extra": ""
-  },
-  {
-   "name": "qwen05b",
-   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
-   "seed": 3,
-   "extra": ""
-  },
-  {
-   "name": "qwen05b",
-   "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
-   "seed": 4,
-   "extra": ""
+   "extra": "--only notes"
   },
   {
    "name": "qwen15b",
    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
    "seed": 0,
-   "extra": ""
+   "extra": "--only train"
   },
   {
    "name": "qwen15b",
    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
    "seed": 1,
-   "extra": ""
-  },
-  {
-   "name": "qwen15b",
-   "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-   "seed": 2,
-   "extra": ""
-  },
-  {
-   "name": "qwen15b",
-   "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-   "seed": 3,
-   "extra": ""
-  },
-  {
-   "name": "qwen15b",
-   "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-   "seed": 4,
    "extra": ""
   }
  ]
