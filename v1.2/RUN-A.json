@@ -1,0 +1,1 @@
+{"jobs": [{"name": "smoke", "model": "qwen2.5-coder:1.5b", "seed": 99, "extra": "--limit 3"}]}
