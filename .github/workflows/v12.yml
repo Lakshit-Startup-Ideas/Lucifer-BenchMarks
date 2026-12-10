@@ -1,0 +1,102 @@
+name: V1.2 experiments
+
+# Pushing a change to v1.2/RUN-A.json or v1.2/RUN-B.json starts that experiment on GitHub's free runners. Nothing runs on anyone's laptop.
+on:
+  push:
+    branches: ["v1.2-**"]
+    paths: ["v1.2/RUN-A.json", "v1.2/RUN-B.json"]
+
+permissions:
+  contents: read
+
+env:
+  OLLAMA_VERSION: v0.40.16
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      a: ${{ steps.m.outputs.a }}
+      b: ${{ steps.m.outputs.b }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: m
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, subprocess
+          changed = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout
+          for k in "ab":
+              f = f"v1.2/RUN-{k.upper()}.json"
+              jobs = json.load(open(f))["jobs"] if f in changed else []
+              print(f"{k}={json.dumps(jobs)}")
+          P
+
+  a:
+    needs: plan
+    if: needs.plan.outputs.a != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.a) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Ollama (pinned release) and pull the model
+        env:
+          MODEL: ${{ matrix.job.model }}
+        run: |
+          curl -fsSL "https://github.com/ollama/ollama/releases/download/${OLLAMA_VERSION}/ollama-linux-amd64.tar.zst" | sudo tar x --zstd -C /usr
+          nohup ollama serve > ollama.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 2; done
+          for i in 1 2 3; do ollama pull "$MODEL" && break; sleep 20; done
+          mkdir -p out && ollama list | tee out/ollama-list.txt
+      - name: Run
+        env:
+          MODEL: ${{ matrix.job.model }}
+          SEED: ${{ matrix.job.seed }}
+          EXTRA: ${{ matrix.job.extra }}
+          PYTHONPATH: src:v1.2/src
+        run: python -m lucv12.run_a --model "$MODEL" --seed "$SEED" $EXTRA --out "out/a"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-${{ matrix.job.name }}-s${{ matrix.job.seed }}
+          path: out/
+          retention-days: 90
+
+  b:
+    needs: plan
+    if: needs.plan.outputs.b != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.b) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers==4.51.3 peft==0.15.2 accelerate==1.6.0 numpy==2.2.6
+      - name: Run
+        env:
+          MODEL: ${{ matrix.job.model }}
+          SEED: ${{ matrix.job.seed }}
+          EXTRA: ${{ matrix.job.extra }}
+          PYTHONPATH: src:v1.2/src
+        run: python -m lucv12.run_b --model "$MODEL" --seed "$SEED" $EXTRA --out out/b
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b-${{ matrix.job.name }}-s${{ matrix.job.seed }}
+          path: out/
+          retention-days: 90
