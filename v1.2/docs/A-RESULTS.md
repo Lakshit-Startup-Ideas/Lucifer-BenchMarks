@@ -24,7 +24,7 @@ A 0% baseline is there by design. The convention is hidden, so no model can know
 
 ## What we learned that the score does not show
 1. **Two Version 1 tasks are unfair (A6).** Their hidden rule builds an identifier from the first three letters of a word. Models write the abbreviations people really use, like `SHP` for shipment, where our test wanted `SHI`. Even with the rule in front of them they fail. Version 1's 50% included these two tasks, so they pulled that number *down*.
-2. **A lesson that shows half a rule teaches half a rule.** For a lookup convention, notes scored **0%** in all three models, while the written rule scored 100% on the 14B model. The lesson keeps only the first failed check, which shows what to return when something is found and never what to return when it is not. [Experiment F](F-PREREGISTRATION.md) tests a fix.
+2. **A lesson that shows half a rule teaches half a rule.** For a lookup convention, notes scored **0%** in all three models, while the written rule scored 100% on the 14B model. The lesson keeps only the first failed check, which shows what to return when something is found and never what to return when it is not. [Experiment F](F-RESULTS.md) tested a fix, and it worked.
 3. **Failures alone can teach.** Granite never repaired a task on its second try (0 of 120), so its memory holds only failures, and it still gained 16 points.
 4. **The written rule is not always the ceiling.** For one convention (statuses) a person's one-line rule scored 0% on the 14B model, and the model's own worked notes scored 72%.
 
