@@ -1,10 +1,10 @@
 name: V1.2 experiments
 
-# Pushing a change to v1.2/RUN-A.json, RUN-B.json or RUN-E.json starts that experiment on GitHub's free runners. Nothing runs on anyone's laptop.
+# Pushing a change to v1.2/RUN-A.json, RUN-B.json, RUN-E.json or RUN-F.json starts that experiment on GitHub's free runners. Nothing runs on anyone's laptop.
 on:
   push:
     branches: ["v1.2-**"]
-    paths: ["v1.2/RUN-A.json", "v1.2/RUN-B.json", "v1.2/RUN-E.json"]
+    paths: ["v1.2/RUN-A.json", "v1.2/RUN-B.json", "v1.2/RUN-E.json", "v1.2/RUN-F.json"]
 
 permissions:
   contents: read
@@ -19,6 +19,7 @@ jobs:
       a: ${{ steps.m.outputs.a }}
       b: ${{ steps.m.outputs.b }}
       e: ${{ steps.m.outputs.e }}
+      f: ${{ steps.m.outputs.f }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,7 +29,7 @@ jobs:
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, subprocess
           changed = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout
-          for k in "abe":
+          for k in "abef":
               f = f"v1.2/RUN-{k.upper()}.json"
               jobs = json.load(open(f))["jobs"] if f in changed else []
               print(f"{k}={json.dumps(jobs)}")
@@ -141,5 +142,42 @@ jobs:
         if: always()
         with:
           name: e-${{ matrix.job.name }}-s${{ matrix.job.seed }}
+          path: out/
+          retention-days: 90
+
+  f:
+    needs: plan
+    if: needs.plan.outputs.f != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.f) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Ollama (pinned release) and pull the model
+        env:
+          MODEL: ${{ matrix.job.model }}
+        run: |
+          curl -fsSL "https://github.com/ollama/ollama/releases/download/${OLLAMA_VERSION}/ollama-linux-amd64.tar.zst" | sudo tar x --zstd -C /usr
+          nohup ollama serve > ollama.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 2; done
+          for i in 1 2 3; do ollama pull "$MODEL" && break; sleep 20; done
+          mkdir -p out && ollama list | tee out/ollama-list.txt
+      - name: Run
+        env:
+          MODEL: ${{ matrix.job.model }}
+          SEED: ${{ matrix.job.seed }}
+          EXTRA: ${{ matrix.job.extra }}
+          PYTHONPATH: src:v1.2/src
+        run: python -m lucv12.run_f --model "$MODEL" --seed "$SEED" $EXTRA --out "out/f"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f-${{ matrix.job.name }}-s${{ matrix.job.seed }}
           path: out/
           retention-days: 90

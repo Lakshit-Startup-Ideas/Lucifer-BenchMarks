@@ -129,8 +129,31 @@ def analyse_e(rows) -> dict:
     return out
 
 
+def analyse_f(rows) -> dict:
+    out: dict = {"models": {}}
+    half = ("joined", "outcome")
+    for model in sorted({r["model"] for r in rows}):
+        ev = [r for r in rows if r["model"] == model and r["phase"] == "eval"]
+        seen = defaultdict(set)
+        for r in ev:
+            seen[(r["seed"], r["task_id"])].add(r["condition"])
+        ev = [r for r in ev if len(seen[(r["seed"], r["task_id"])]) == 2]
+        groups = {"primary": lambda r: True, "sim": lambda r: r["split"] == "sim", "xfer": lambda r: r["split"] == "xfer",
+                  "half": lambda r: r["split"] == "sim" and r["family"] in half, "rest": lambda r: r["split"] == "sim" and r["family"] not in half}
+        m = {"seeds": sorted({r["seed"] for r in ev}), "answers": len(ev), "groups": {}}
+        for g, want in groups.items():
+            t = {c: means(ev, lambda r: want(r) and r["condition"] == c) for c in ("one", "all")}
+            m["groups"][g] = {"tasks": len(t["one"]), "one": rate(t["one"]), "all": rate(t["all"]), "all_minus_one": diff(t["one"], t["all"])}
+        g = m["groups"]
+        m["checks"] = {"F1": g["primary"]["all_minus_one"][1] > 0, "F2": g["half"]["all"] >= 0.20, "F3": g["rest"]["all_minus_one"][0] >= -0.05}
+        out["models"][model] = m
+    n = lambda k: sum(m["checks"][k] for m in out["models"].values())
+    out["verdicts"] = {"F1": n("F1") >= 2, "F2": n("F2") >= 2, "F3": n("F3") == len(out["models"])}
+    return out
+
+
 if __name__ == "__main__":
     which, folder = sys.argv[1], Path(sys.argv[2])
-    result = {"a": analyse_a, "b": analyse_b, "e": analyse_e}[which](read(folder, which))
+    result = {"a": analyse_a, "b": analyse_b, "e": analyse_e, "f": analyse_f}[which](read(folder, which))
     (folder / "analysis.json").write_text(json.dumps(result, indent=1))
     print(json.dumps(result, indent=1))
