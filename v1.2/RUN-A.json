@@ -1,1 +1,94 @@
-{"jobs": [{"name": "smoke", "model": "qwen2.5-coder:1.5b", "seed": 99, "extra": "--limit 3"}]}
+{
+ "jobs": [
+  {
+   "name": "qwen14b",
+   "model": "qwen2.5-coder:14b",
+   "seed": 0,
+   "extra": ""
+  },
+  {
+   "name": "qwen14b",
+   "model": "qwen2.5-coder:14b",
+   "seed": 1,
+   "extra": ""
+  },
+  {
+   "name": "qwen14b",
+   "model": "qwen2.5-coder:14b",
+   "seed": 2,
+   "extra": ""
+  },
+  {
+   "name": "qwen14b",
+   "model": "qwen2.5-coder:14b",
+   "seed": 3,
+   "extra": ""
+  },
+  {
+   "name": "qwen14b",
+   "model": "qwen2.5-coder:14b",
+   "seed": 4,
+   "extra": ""
+  },
+  {
+   "name": "llama8b",
+   "model": "llama3.1:8b",
+   "seed": 0,
+   "extra": ""
+  },
+  {
+   "name": "llama8b",
+   "model": "llama3.1:8b",
+   "seed": 1,
+   "extra": ""
+  },
+  {
+   "name": "llama8b",
+   "model": "llama3.1:8b",
+   "seed": 2,
+   "extra": ""
+  },
+  {
+   "name": "llama8b",
+   "model": "llama3.1:8b",
+   "seed": 3,
+   "extra": ""
+  },
+  {
+   "name": "llama8b",
+   "model": "llama3.1:8b",
+   "seed": 4,
+   "extra": ""
+  },
+  {
+   "name": "granite8b",
+   "model": "granite3.3:8b",
+   "seed": 0,
+   "extra": ""
+  },
+  {
+   "name": "granite8b",
+   "model": "granite3.3:8b",
+   "seed": 1,
+   "extra": ""
+  },
+  {
+   "name": "granite8b",
+   "model": "granite3.3:8b",
+   "seed": 2,
+   "extra": ""
+  },
+  {
+   "name": "granite8b",
+   "model": "granite3.3:8b",
+   "seed": 3,
+   "extra": ""
+  },
+  {
+   "name": "granite8b",
+   "model": "granite3.3:8b",
+   "seed": 4,
+   "extra": ""
+  }
+ ]
+}
