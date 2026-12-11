@@ -6,12 +6,15 @@ A small laboratory that tests **one claim**:
 
 This is Lucifer V1: not a new model and not AGI, only the experiment that decides whether the central idea is worth building on. The plan, controls, gates and statistics are in [`docs/EXPERIMENT-PLAN.md`](docs/EXPERIMENT-PLAN.md).
 
+## Newest: Version 1.2 (11 Dec 2026)
+Six experiments, 31 predictions written down before the runs, 21 came true. **They correct three of our earlier claims**, including the +50 points below. Start at [`v1.2/README.md`](v1.2/README.md), or read the [summary](v1.2/docs/RESULTS.md). To watch a backdoor get past our own review in two seconds: `cd v1.2 && pip install numpy && PYTHONPATH=src:../src:../v1.1/src python -m lucv12.demo`.
+
 ## Status (honest)
 - **Done and tested (125 tests):** 80 coding tasks (50 pitfall tasks in 8 families plus a transfer set, and 30 hidden-convention tasks) with hidden tests, a sandboxed runner, hash-chained versioned memory with rollback, relevance retrieval, three conditions (baseline, lucifer, irrelevant-notes control), a task-level bootstrap, the three promotion gates, a report, and an Ollama backend (tested against a stand-in server).
 - **Proven by simulation:** the harness gives the right answer about agents whose behaviour is known: one that cannot learn is reported as improving 0 times in 20 to 40 runs; one that learns is detected; one hurt by memory is reported as hurt; forgetting is caught.
 - **Calibrated on real models (baseline only):** see [`docs/CALIBRATION.md`](docs/CALIBRATION.md). Those runs used the first 24 tasks, which were too easy for strong models (96–100% pass@1). The set has since been extended with four harder families (interval merging, exact money arithmetic, quoted-text parsing, search boundaries); their difficulty is **not yet calibrated** on any model.
 - **First real result (12 Nov 2026):** `qwen2.5-coder:14b`, 30 convention tasks (18 scored: 12 similar + 6 transfer), 5 seeds, three conditions, run on GitHub Actions. First-try success on similar + transfer tasks: lucifer 50% (similar 67%, transfer 17%), no memory 0%, wrong notes 0%; lucifer − baseline +0.50 (95% interval +0.30 to +0.70). After one retry the baseline reaches 52% (lucifer 82%). Gate 1 passes, gate 2 (retention) is inconclusive because the baseline masters no task, gate 3 passes, so the overall verdict is "not all gates passed". The run is 630 task runs (1,115 model generations counting retries). Files: [`results/published/qwen14b-convention/`](results/published/qwen14b-convention/); write-up: section 7 of [`docs/IMPLEMENTATION-GUIDE.md`](docs/IMPLEMENTATION-GUIDE.md). This is a first look, not proof: one model, 18 scored tasks, tasks written by the author.
-- **Not done:** a second model, a held-out task family, and a set large enough to detect smaller effects reliably. The plan's power table (12 tasks 32%, 26 tasks 53%, 52 tasks 98%) says at least about 48 similar + transfer tasks are needed; this run had 18.
+- **Not done in Version 1** (the first three are done in [Version 1.2](v1.2/docs/A-RESULTS.md))**:** a second model, a held-out task family, and a set large enough to detect smaller effects reliably. The plan's power table (12 tasks 32%, 26 tasks 53%, 52 tasks 98%) says at least about 48 similar + transfer tasks are needed; this run had 18.
 
 ## Dashboard: see every step of the processing
 ```bash

@@ -1,0 +1,22 @@
+{
+ "jobs": [
+  {
+   "name": "qwen15b-notes",
+   "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+   "seed": 0,
+   "extra": "--only notes"
+  },
+  {
+   "name": "qwen15b",
+   "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+   "seed": 0,
+   "extra": "--only train"
+  },
+  {
+   "name": "qwen15b",
+   "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+   "seed": 1,
+   "extra": ""
+  }
+ ]
+}
